@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { NavLink, Navigate, Route, Routes } from 'react-router-dom'
 import type { Session } from '@supabase/supabase-js'
-import { api, supabase } from './lib'
+import { api, supabase, supabaseConfigError } from './lib'
 import type { Conn, Profile } from './lib'
 import Login from './pages/Login'
 import Card from './pages/Card'
@@ -16,6 +16,7 @@ export default function App() {
   const [msg, setMsg] = useState('')
 
   useEffect(() => {
+    if (supabaseConfigError) return
     supabase.auth.getSession().then(({ data }) => setSession(data.session))
     const { data } = supabase.auth.onAuthStateChange((_e, s) => setSession(s))
     const onToast = (e: Event) => { setMsg((e as CustomEvent<string>).detail); setTimeout(() => setMsg(''), 2600) }
@@ -24,6 +25,7 @@ export default function App() {
   }, [])
 
   useEffect(() => {
+    if (supabaseConfigError) return
     if (!session) { setProfile(session === null ? null : undefined); return }
     api<Profile | null>('/api/me').then(setProfile).catch(() => setProfile(null))
   }, [session])
@@ -37,6 +39,15 @@ export default function App() {
   }, [profile, reload])
 
   const toastEl = <div className={`toast ${msg ? 'show' : ''}`} role="status">{msg}</div>
+  if (supabaseConfigError) {
+    return (
+      <main className="setup">
+        <h1>Connect Swapp to Supabase</h1>
+        <p>{supabaseConfigError}</p>
+        <p>Copy <code>frontend/.env.example</code> to <code>frontend/.env</code>, replace the sample values from Supabase Project Settings → API, and restart <code>npm run dev</code>.</p>
+      </main>
+    )
+  }
   if (session === undefined || (session && profile === undefined)) return <div className="splash">Swapp</div>
   if (!session) return <>{toastEl}<Login /></>
   if (!profile) return <>{toastEl}<Card profile={null} onSaved={setProfile} /></>

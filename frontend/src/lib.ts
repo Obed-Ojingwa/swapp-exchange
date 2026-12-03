@@ -1,8 +1,28 @@
 import { createClient } from '@supabase/supabase-js'
 
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL?.trim()
+const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY?.trim()
+
+const isPlaceholder = (value: string) => /(?:xxxx|your-|placeholder)/i.test(value)
+const isValidSupabaseUrl = (value: string) => {
+  try {
+    const url = new URL(value)
+    return url.protocol === 'https:' || url.protocol === 'http:'
+  } catch {
+    return false
+  }
+}
+
+export const supabaseConfigError =
+  !supabaseUrl || isPlaceholder(supabaseUrl) || !isValidSupabaseUrl(supabaseUrl) ||
+  !supabaseAnonKey || isPlaceholder(supabaseAnonKey)
+
+  ? 'Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in frontend/.env to your Supabase project values, then restart the dev server.'
+  : null
+
 export const supabase = createClient(
-  import.meta.env.VITE_SUPABASE_URL as string,
-  import.meta.env.VITE_SUPABASE_ANON_KEY as string
+  supabaseConfigError ? 'http://127.0.0.1:54321' : supabaseUrl!,
+  supabaseConfigError ? 'missing-supabase-anon-key' : supabaseAnonKey!
 )
 const API = ((import.meta.env.VITE_API_URL as string) || 'http://localhost:8000').replace(/\/$/, '')
 

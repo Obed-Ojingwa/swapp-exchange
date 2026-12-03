@@ -4,6 +4,7 @@
 *{box-sizing:border-box}html,body{margin:0;background:var(--paper)}body{line-height:1.45;-webkit-font-smoothing:antialiased}
 :focus-visible{outline:3px solid var(--sig);outline-offset:2px;border-radius:8px}
 .splash{min-height:100vh;display:grid;place-items:center;font-weight:800;font-size:28px;letter-spacing:-.03em;color:var(--sig)}
+.setup{max-width:480px;min-height:100vh;margin:0 auto;padding:calc(48px + env(safe-area-inset-top)) 20px 24px}.setup h1{font-size:28px}.setup p{color:var(--mute)}.setup code{padding:2px 5px;border-radius:5px;background:var(--surface);color:var(--ink);font-size:.9em}
 .shell,.auth{max-width:480px;margin:0 auto}.shell{min-height:100vh;padding-top:env(safe-area-inset-top)}
 .page,.auth{padding:22px 20px calc(96px + env(safe-area-inset-bottom))}.auth{padding-top:calc(36px + env(safe-area-inset-top))}
 h1{font-size:32px;line-height:1.08;letter-spacing:-.035em;margin:6px 0 8px;font-weight:800}
