@@ -6,7 +6,7 @@ class Settings(BaseSettings):
     database_url: str
     supabase_url: str
     supabase_anon_key: str
-    frontend_origins: str = "http://localhost:5173"
+    frontend_origins: str = "https://swapp-exchange.vercel.app"
     default_region: str = "NG"
     gemini_api_key: str = ""
     gemini_model: str = "gemini-2.5-flash"
