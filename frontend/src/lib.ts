@@ -24,7 +24,7 @@ export const supabase = createClient(
   supabaseConfigError ? 'http://127.0.0.1:54321' : supabaseUrl!,
   supabaseConfigError ? 'missing-supabase-anon-key' : supabaseAnonKey!
 )
-const API = ((import.meta.env.VITE_API_URL as string) || 'http://localhost:8000').replace(/\/$/, '')
+const API = ((import.meta.env.VITE_API_URL as string) || 'https://swapp-exchange.onrender.com').replace(/\/$/, '')
 
 export type Profile = {
   user_id: string; display_name: string; emoji: string; bio: string
